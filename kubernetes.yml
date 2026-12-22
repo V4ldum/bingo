@@ -179,7 +179,7 @@ metadata:
     name: bingo-supabase
 
 spec:
-    schedule: "52 * * * *"
+    schedule: "*/30 * * * *"
     timeZone: Europe/Paris
     concurrencyPolicy: Forbid
     startingDeadlineSeconds: 300
