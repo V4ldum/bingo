@@ -150,7 +150,7 @@ metadata:
 
 data:
     main.py: |
-        import os, random, string
+        import os, random, string, time
         os.system("pip install --root-user-action=ignore supabase >/dev/null") # Fuck Kubernetes
         from supabase import create_client, Client
 
@@ -159,17 +159,19 @@ data:
         table: str = "I8Ugt8pXA"
         supabase: Client = create_client(url, key)
 
-        # Query the table
-        response = supabase.table(table).select("*").execute()
+        for _ in range(0,100):
+            # Query the table
+            response = supabase.table(table).select("*").execute()
 
-        # Check if something was returned
-        if len(response.data) == 0:
-            # Nothing found, insert it
-            rnd = ''.join(random.choice(string.ascii_lowercase) for i in range(8))
-            supabase.table(table).insert({"id": rnd}).execute()
-        else:
-            # Something found, delete it
-            supabase.table(table).delete().neq("id", "toto").execute()
+            # Check if something was returned
+            if len(response.data) == 0:
+                # Nothing found, insert it
+                rnd = ''.join(random.choice(string.ascii_lowercase) for i in range(8))
+                supabase.table(table).insert({"id": rnd}).execute()
+            else:
+                # Something found, delete it
+                supabase.table(table).delete().neq("id", "toto").execute()
+            time.sleep(0.3)
 
 ---
 apiVersion: batch/v1
